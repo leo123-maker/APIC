@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="APIC.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Label Text="Registrar / Actualizar" FontAttributes="Bold" FontSize="18" />
+
+            <Entry x:Name="txtNombre" Placeholder="Nombre" />
+
+            <HorizontalStackLayout>
+                <Label Text="Activo" VerticalOptions="Center" />
+                <Switch x:Name="swActivo" />
+            </HorizontalStackLayout>
+
+            <Entry x:Name="txtPrecio" Placeholder="Precio" Keyboard="Numeric" />
+            <Entry x:Name="txtCodigo" Placeholder="Código" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Insertar" Clicked="Insertar_Clicked" />
+                <Button Text="Actualizar seleccionados" Clicked="Actualizar_Clicked" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="1" Color="Gray" />
+
+            <Label Text="Búsquedas" FontAttributes="Bold" FontSize="18" />
+
+            <Label Text="Buscar por nombre:" />
+            <Entry x:Name="txtBuscarNombre" TextChanged="Buscar_TextChanged" />
+
+            <Label Text="Buscar por código:" />
+            <Entry x:Name="txtBuscarCodigo" Keyboard="Numeric" TextChanged="Buscar_TextChanged" />
+
+            <Label Text="Buscar precio mínimo:" />
+            <Entry x:Name="txtBuscarPrecioMin" Keyboard="Numeric" TextChanged="Buscar_TextChanged" />
+
+            <ListView x:Name="listaCosilla">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Orientation="Horizontal" Padding="5">
+                                <CheckBox IsChecked="{Binding Seleccionado}" />
+                                <StackLayout>
+                                    <Label Text="{Binding nombre}" />
+                                    <Label Text="{Binding activo, StringFormat='Activo: {0}'}" />
+                                    <Label Text="{Binding precio, StringFormat='Precio: {0}'}" />
+                                    <Label Text="{Binding codigo, StringFormat='Código: {0}'}" />
+                                </StackLayout>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <Button Text="Borrar seleccionados"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    Clicked="Borrar_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
